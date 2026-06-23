@@ -1,0 +1,40 @@
+.main__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, 325px);
+  gap: 20px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  max-width: 1440px;
+  justify-content: center;
+}
+
+.main__text{
+  font-size: 20px;
+  margin: 40px 40px 34px;
+}
+
+@media screen and (max-width: 768px) {
+
+  .main__text{
+  font-size: 20px;
+  margin: 40px 40px 34px 0;
+}
+
+
+  .page {
+    padding: 0 16px;
+  }
+
+  .main__cards {
+    grid-template-columns: repeat(2, 1fr);  
+   /* grid-template-columns: repeat(2, 164px); */
+    gap: 15px;
+  }
+
+  .card {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+}

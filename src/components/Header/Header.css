@@ -1,0 +1,92 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0px;
+  margin: 32px 40px 28px;
+  font-size: 20px;
+  
+}
+
+
+.header__logo {
+  max-width: 89px;
+  max-height: 40px;
+  padding-bottom: 8px;
+}
+
+
+.header__left,
+.header__right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+
+
+.header__add-clothes-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: "Cabinet Grotesk", sans-serif;
+   font-weight: 700;
+  line-height: 40px;
+}
+
+.header__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #000;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header__menu-btn {
+  display: none;
+}
+
+@media screen and (max-width: 768px) {
+  .header {
+    margin: 20px 20px 32px;
+    align-items: flex-start;
+  }
+
+  .header__logo{
+    margin-bottom: 32px;
+  }
+
+  .header__left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  
+}
+
+  .header__date-and-location{
+    
+  }
+
+  .header__right {
+    display: none;
+  }
+
+  .header__menu-btn {
+    visibility: visible;
+    display: flex;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 10px;
+    background-color: #fff;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    
+  }
+}

@@ -1,0 +1,10 @@
+
+
+
+.footer{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin: 85px 40px 24px;
+}

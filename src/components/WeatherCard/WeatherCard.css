@@ -1,0 +1,55 @@
+.weather-card {
+  background-color: #00a3ff;
+  border-radius: 12px;
+  min-height: 80px;
+  margin: 28px 0 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.weather-card__box {
+  display: flex;
+  align-items: center;
+  margin-left: 16px;
+  color: #fff;
+  width: 69px;
+}
+
+.weather-card__temp {
+  font-size: 36px;
+  line-height: 40px;
+  font-weight: 700;
+  margin: 0;
+  padding: 0;
+}
+
+.weather-card__weather {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: 16px;
+}
+
+.weather-card__image {
+  width: 80px;
+  height: 80px;
+  position: relative;
+  top: 15px;
+  left: 30px;
+}
+
+.weather-card__condition {
+  color: #fff;
+  font-size: 20px;
+  margin: 0;
+  padding: 0;
+  text-transform: capitalize;
+}
+
+
+@media screen and (max-width: 768px) {
+  .weather-card {
+    margin: 16px 0 32px;
+  }
+}
