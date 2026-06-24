@@ -1,7 +1,7 @@
 import logo from "../../assets/Images/headerlogo.png";
 import "./Header.css";
 
-function Header() {
+function Header({ onAddClick }) {
   const currentDate = new Date().toLocaleString("default", {
     month: "long",
     day: "numeric",
@@ -17,14 +17,16 @@ function Header() {
       </div>
 
       <div className="header__right">
-  <button className="header__add-clothes-btn">+ Add Clothes</button>
-  <p className="header__username">Ernest Ogletree</p>
-  <div className="header__avatar">EO</div>
-</div>
+        <button className="header__add-clothes-btn" onClick={onAddClick}>
+          + Add Clothes
+        </button>
+        <p className="header__username">Ernest Ogletree</p>
+        <div className="header__avatar">EO</div>
+      </div>
 
-<button className="header__menu-btn" type="button">
-  ☰
-</button>
+      <button className="header__menu-btn" type="button">
+        ☰
+      </button>
     </header>
   );
 }
