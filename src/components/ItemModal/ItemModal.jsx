@@ -12,6 +12,7 @@ function ItemModal({ isOpen, card, onClose }) {
 
         <div className="item-modal__footer">
           <h2 className="item-modal__title">{card.name}</h2>
+
           <p className="item-modal__weather">Weather: {card.weather}</p>
         </div>
       </div>

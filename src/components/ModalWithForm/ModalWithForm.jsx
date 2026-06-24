@@ -1,8 +1,8 @@
 import "./ModalWithForm.css";
 
-function ModalWithForm({ isOpen, title, children, onClose, buttonText }) {
+function ModalWithForm({ isOpen, title, children, onClose, buttonText, name }) {
   return (
-    <div className={`modal ${isOpen ? "modal_opened" : ""}`}>
+    <div className={`modal modal_type_${name} ${isOpen ? "modal_opened" : ""}`}>
       <div className="modal__content">
         <button className="modal__close" type="button" onClick={onClose}>
           ✕
@@ -10,7 +10,7 @@ function ModalWithForm({ isOpen, title, children, onClose, buttonText }) {
 
         <h2 className="modal__title">{title}</h2>
 
-        <form className="modal__form">
+        <form className="modal__form" name={name}>
           {children}
 
           <button className="modal__submit-btn" type="submit">

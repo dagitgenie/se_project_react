@@ -1,0 +1,40 @@
+.item-modal {
+  background-color: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  width: 498px;
+  height: 610px;
+  font-size: 20px;
+  
+}
+
+.item-modal__image{
+  width: 498px;
+  height: 498px;
+}
+
+.item-modal__footer {
+  padding: 0px;
+}
+
+.item-modal__title {
+  margin: 20px 32px 12px;
+  font-size: 20px;
+}
+
+.item-modal__weather {
+  margin: 0 32px 32px;
+  text-transform: capitalize;
+  font-size: 20px;
+}
+.item-modal__close{
+  cursor: pointer;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 20px;
+}

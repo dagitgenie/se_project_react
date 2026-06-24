@@ -33,6 +33,7 @@ function App() {
       <Footer />
       <ModalWithForm
         title="New Garment"
+        name="add-garment"
         buttonText="Add garment"
         isOpen={activeModal === "add-garment"}
         onClose={handleCloseModal}
