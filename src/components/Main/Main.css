@@ -9,26 +9,24 @@
   justify-content: center;
 }
 
-.main__text{
+.main__text {
   font-size: 20px;
   margin: 40px 40px 34px;
 }
 
 @media screen and (max-width: 768px) {
-
-  .main__text{
-  font-size: 20px;
-  margin: 40px 40px 34px 0;
-}
-
+  .main__text {
+    font-size: 20px;
+    margin: 40px 40px 34px 0;
+  }
 
   .page {
     padding: 0 16px;
   }
 
   .main__cards {
-    grid-template-columns: repeat(2, 1fr);  
-   /* grid-template-columns: repeat(2, 164px); */
+    grid-template-columns: repeat(2, 1fr);
+    /* grid-template-columns: repeat(2, 164px); */
     gap: 15px;
   }
 

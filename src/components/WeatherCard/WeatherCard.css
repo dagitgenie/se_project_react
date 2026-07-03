@@ -47,7 +47,6 @@
   text-transform: capitalize;
 }
 
-
 @media screen and (max-width: 768px) {
   .weather-card {
     margin: 16px 0 32px;

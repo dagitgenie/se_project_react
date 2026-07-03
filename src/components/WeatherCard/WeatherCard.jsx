@@ -1,4 +1,6 @@
 import "./WeatherCard.css";
+import { useContext } from "react";
+import { CurrentTemperatureUnitContext } from "../../contexts/CurrentTemperatureUnitContext";
 
 import dayClear from "../../assets/weather/clear-day.svg";
 import dayCloudy from "../../assets/weather/cloudy-1-day.svg";
@@ -21,34 +23,37 @@ const weatherImages = {
   },
 };
 
-function WeatherCard() {
-  const temperature = 75;
-  const weatherCondition = "clear";
-  const timeOfDay = "day";
+function WeatherCard({ weatherData }) {
+  const { currentTemperatureUnit } = useContext(CurrentTemperatureUnitContext);
 
-  // API version:
-  // const temperature = currentWeather.temp.F;
-  // const weatherCondition = currentWeather.condition;
-  // const timeOfDay = currentWeather.isDay ? "day" : "night";
+  const temperature = weatherData.temperature[currentTemperatureUnit];
+  const weatherCondition = weatherData.condition || "clear";
+  const timeOfDay = weatherData.isDay ? "day" : "night";
+
+  const imageCondition =
+    weatherCondition === "clouds" ? "cloudy" : weatherCondition;
+
+  const weatherImage =
+    weatherImages[timeOfDay]?.[imageCondition] || weatherImages.day.clear;
 
   return (
     <section className="weather-card">
       <div className="weather-card__box">
-        <p className="weather-card__temp">{temperature}°F</p>
+        <p className="weather-card__temp">
+          {temperature}°{currentTemperatureUnit}
+        </p>
       </div>
-      <div className="weather-card__weather">
 
+      <div className="weather-card__weather">
         <img
           className="weather-card__image"
-          src={weatherImages[timeOfDay][weatherCondition]}
+          src={weatherImage}
           alt={`${weatherCondition} weather`}
         />
 
-        <p className="weather-card__condition">Clear</p>
-        {/* Future API version: */}
-        {/* <p className="weather-card__condition">
-          {weatherCondition}
-        </p> */}
+        <p className="weather-card__condition">
+          {weatherCondition === "clear" ? "Sunny" : weatherCondition}
+        </p>
       </div>
     </section>
   );

@@ -5,16 +5,13 @@
   padding: 0px;
   margin: 32px 40px 28px;
   font-size: 20px;
-  
 }
-
 
 .header__logo {
   max-width: 89px;
   max-height: 40px;
   padding-bottom: 8px;
 }
-
 
 .header__left,
 .header__right {
@@ -23,14 +20,12 @@
   gap: 20px;
 }
 
-
-
 .header__add-clothes-btn {
   border: none;
   background: transparent;
   cursor: pointer;
   font-family: "Cabinet Grotesk", sans-serif;
-   font-weight: 700;
+  font-weight: 700;
   line-height: 40px;
 }
 
@@ -55,20 +50,18 @@
     align-items: flex-start;
   }
 
-  .header__logo{
+  .header__logo {
     margin-bottom: 32px;
   }
 
   .header__left {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  
-}
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
 
-  .header__date-and-location{
-    
+  .header__date-and-location {
   }
 
   .header__right {
@@ -87,6 +80,5 @@
     justify-content: center;
     font-size: 24px;
     cursor: pointer;
-    
   }
 }
