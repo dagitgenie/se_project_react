@@ -1,3 +1,4 @@
+import { Routes, Route } from "react-router-dom";
 import Header from "../Header/Header";
 import Main from "../Main/Main";
 import Footer from "../Footer/Footer";
@@ -77,11 +78,20 @@ function App() {
     >
       <div className="page">
         <Header onAddClick={handleAddClick} weatherData={weatherData} />
-        <Main
-          clothingItems={clothingItems}
-          onCardClick={handleCardClick}
-          weatherData={weatherData}
-        />
+
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Main
+                clothingItems={clothingItems}
+                onCardClick={handleCardClick}
+                weatherData={weatherData}
+              />
+            }
+          />
+        </Routes>
+
         <Footer />
         <ModalWithForm
           title="New Garment"
