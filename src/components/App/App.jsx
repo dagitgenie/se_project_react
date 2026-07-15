@@ -1,8 +1,9 @@
 import { Routes, Route } from "react-router-dom";
 import Header from "../Header/Header";
+import Profile from "../Profile/Profile";
 import Main from "../Main/Main";
 import Footer from "../Footer/Footer";
-import ModalWithForm from "../ModalWithForm/ModalWithForm";
+import AddItemModal from "../AddItemModal/AddItemModal";
 
 import { useState, useEffect } from "react";
 import { defaultClothingItems } from "../../utils/clothingItems";
@@ -78,7 +79,6 @@ function App() {
     >
       <div className="page">
         <Header onAddClick={handleAddClick} weatherData={weatherData} />
-
         <Routes>
           <Route
             path="/"
@@ -90,46 +90,23 @@ function App() {
               />
             }
           />
+          <Route
+            path="/profile"
+            element={
+              <Profile
+                clothingItems={clothingItems}
+                onCardClick={handleCardClick}
+                onAddClick={handleAddClick}
+              />
+            }
+          />
         </Routes>
 
         <Footer />
-        <ModalWithForm
-          title="New Garment"
-          name="add-garment"
-          buttonText="Add garment"
+        <AddItemModal
           isOpen={activeModal === "add-garment"}
           onClose={handleCloseModal}
-        >
-          <label className="modal__label">
-            Name
-            <input className="modal__input" type="text" placeholder="Name" />
-          </label>
-
-          <label className="modal__label">
-            Image
-            <input
-              className="modal__input"
-              type="url"
-              placeholder="Image URL"
-            />
-          </label>
-
-          <fieldset className="modal__fieldset">
-            <legend className="modal__legend">Select the weather type:</legend>
-
-            <label className="modal__radio-label">
-              <input type="radio" name="weather" value="hot" /> Hot
-            </label>
-
-            <label className="modal__radio-label">
-              <input type="radio" name="weather" value="warm" /> Warm
-            </label>
-
-            <label className="modal__radio-label">
-              <input type="radio" name="weather" value="cold" /> Cold
-            </label>
-          </fieldset>
-        </ModalWithForm>
+        />
         <ItemModal
           isOpen={activeModal === "preview"}
           card={selectedCard}
