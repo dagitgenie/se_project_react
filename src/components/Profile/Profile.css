@@ -1,3 +1,28 @@
 .profile {
-  display: flex;
+  display: grid;
+  grid-template-columns: 229px minmax(0, 1fr);
+  column-gap: 116px;
+  margin: 40px;
+}
+
+@media screen and (max-width: 1439px) {
+  .profile {
+    column-gap: 40px;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .profile {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+    margin: 40px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .profile {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    margin: 20px 10px;
+  }
 }

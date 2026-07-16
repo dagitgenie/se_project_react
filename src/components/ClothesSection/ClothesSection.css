@@ -1,5 +1,5 @@
 .clothes-section {
-  flex-grow: 1;
+  min-width: 0;
 }
 
 .clothes-section__header {
@@ -18,13 +18,27 @@
   background: transparent;
   cursor: pointer;
   font: inherit;
+  white-space: nowrap;
 }
 
 .clothes-section__items {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, 325px);
+  justify-content: center;
   gap: 20px;
   margin: 16px 0 0;
   padding: 0;
-  list-style-type: none;
+  list-style: none;
+}
+
+@media screen and (max-width: 1439px) {
+  .clothes-section__items {
+    grid-template-columns: repeat(2, 325px);
+  }
+}
+
+@media screen and (max-width: 950px) {
+  .clothes-section__items {
+    grid-template-columns: 325px;
+  }
 }

@@ -1,3 +1,4 @@
+import { getItems, addItem } from "../../utils/api";
 import { Routes, Route } from "react-router-dom";
 import Header from "../Header/Header";
 import Profile from "../Profile/Profile";
@@ -6,7 +7,6 @@ import Footer from "../Footer/Footer";
 import AddItemModal from "../AddItemModal/AddItemModal";
 
 import { useState, useEffect } from "react";
-import { defaultClothingItems } from "../../utils/clothingItems";
 import { getWeatherData } from "../../utils/weatherApi";
 import ItemModal from "../ItemModal/ItemModal";
 import { CurrentTemperatureUnitContext } from "../../contexts/CurrentTemperatureUnitContext";
@@ -14,9 +14,9 @@ import { CurrentTemperatureUnitContext } from "../../contexts/CurrentTemperature
 import "./App.css";
 
 function App() {
-  const [clothingItems] = useState(defaultClothingItems);
+  const [clothingItems, setClothingItems] = useState([]);
   const [activeModal, setActiveModal] = useState("");
-  const [selectedCard, setSelectedCard] = useState({});
+  const [selectedCard, setSelectedCard] = useState(null);
 
   const handleAddClick = () => {
     setActiveModal("add-garment");
@@ -24,6 +24,7 @@ function App() {
 
   const handleCloseModal = () => {
     setActiveModal("");
+    setSelectedCard(null);
   };
   const handleCardClick = (card) => {
     setSelectedCard(card);
@@ -53,6 +54,17 @@ function App() {
   //     isDay: true,
   //   });
   // }, []);
+  const handleAddItemSubmit = (values) => {
+    addItem(values)
+      .then((newItem) => {
+        setClothingItems((currentItems) => [newItem, ...currentItems]);
+
+        handleCloseModal();
+      })
+      .catch((err) => {
+        console.error("add item error:", err);
+      });
+  };
 
   const [currentTemperatureUnit, setCurrentTemperatureUnit] = useState("F");
 
@@ -65,11 +77,18 @@ function App() {
   useEffect(() => {
     getWeatherData()
       .then((data) => {
-        console.log("weather data:", data);
         setWeatherData(data);
       })
       .catch((err) => {
         console.error("weather error:", err);
+      });
+
+    getItems()
+      .then((items) => {
+        setClothingItems([...items].reverse());
+      })
+      .catch((err) => {
+        console.error("items error:", err);
       });
   }, []);
 
@@ -106,6 +125,7 @@ function App() {
         <AddItemModal
           isOpen={activeModal === "add-garment"}
           onClose={handleCloseModal}
+          onAddItem={handleAddItemSubmit}
         />
         <ItemModal
           isOpen={activeModal === "preview"}

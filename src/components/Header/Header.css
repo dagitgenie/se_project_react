@@ -2,15 +2,10 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0px;
   margin: 32px 40px 28px;
+  padding: 0;
+  box-sizing: border-box;
   font-size: 20px;
-}
-
-.header__logo {
-  max-width: 89px;
-  max-height: 40px;
-  padding-bottom: 8px;
 }
 
 .header__left,
@@ -20,8 +15,42 @@
   gap: 20px;
 }
 
+.header__right {
+  min-width: 0;
+}
+
+.header__logo-link {
+  display: flex;
+}
+
+.header__logo {
+  width: 89px;
+  height: 40px;
+  object-fit: contain;
+  padding-bottom: 8px;
+}
+
+.header__profile-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header__username {
+  margin: 0;
+  white-space: nowrap;
+}
+
 .header__add-clothes-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
   border: none;
+  padding: 0;
   background: transparent;
   cursor: pointer;
   font-family: "Cabinet Grotesk", sans-serif;
@@ -33,11 +62,8 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background-color: #000;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  object-fit: cover;
+  display: block;
 }
 
 .header__menu-btn {
@@ -50,18 +76,14 @@
     align-items: flex-start;
   }
 
-  .header__logo {
-    margin-bottom: 32px;
-  }
-
   .header__left {
-    display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
   }
 
-  .header__date-and-location {
+  .header__logo {
+    margin-bottom: 32px;
   }
 
   .header__right {
@@ -69,7 +91,6 @@
   }
 
   .header__menu-btn {
-    visibility: visible;
     display: flex;
     width: 44px;
     height: 44px;

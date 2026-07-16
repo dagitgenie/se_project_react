@@ -1,3 +1,5 @@
+import avatar from "../../assets/Images/image.png";
+import { Link } from "react-router-dom";
 import logo from "../../assets/Images/headerlogo.png";
 import ToggleSwitch from "../ToggleSwitch/ToggleSwitch";
 import "./Header.css";
@@ -11,7 +13,9 @@ function Header({ onAddClick, weatherData }) {
   return (
     <header className="header">
       <div className="header__left">
-        <img className="header__logo" src={logo} alt="WTWR logo" />
+        <Link to="/" className="header__logo-link">
+          <img className="header__logo" src={logo} alt="WTWR logo" />
+        </Link>
         <time className="header__date-and-location">
           {currentDate}, {weatherData.city}
         </time>
@@ -20,12 +24,19 @@ function Header({ onAddClick, weatherData }) {
       <div className="header__right">
         <ToggleSwitch />
 
-        <button className="header__add-clothes-btn" onClick={onAddClick}>
+        <button
+          className="header__add-clothes-btn"
+          type="button"
+          onClick={onAddClick}
+        >
           + Add Clothes
         </button>
 
-        <p className="header__username">Ernest Ogletree</p>
-        <div className="header__avatar">EO</div>
+        <Link to="/profile" className="header__profile-link">
+          <p className="header__username">Ernest Ogletree</p>
+
+          <img className="header__avatar" src={avatar} alt="User avatar" />
+        </Link>
       </div>
 
       <button className="header__menu-btn" type="button">
