@@ -95,18 +95,6 @@
       "name": "Sweatshirt",
       "weather": "warm",
       "imageUrl": "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/wtwr-project/Sweatshirt.png?etag=008a9674757bea2e0bdb31242e364be0"
-    },
-    {
-      "_id": 16,
-      "name": "T-Shirt",
-      "weather": "hot",
-      "imageUrl": "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/wtwr-project/T-Shirt.png?etag=44ed1963c44ab19cd2f5011522c5fc09"
-    },
-    {
-      "name": "black shirt",
-      "imageUrl": "https://media.istockphoto.com/id/2211945046/photo/isolated-folded-long-sleeve-black-dress-shirt-with-button-detail.jpg?s=2048x2048&w=is&k=20&c=3EmH3rLlqeXizZPn_MOWaG5FtNpgn1dbk1U_F3s1vCk=",
-      "weather": "cold",
-      "_id": 17
     }
   ]
 }

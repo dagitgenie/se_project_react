@@ -57,6 +57,22 @@
   font-weight: 700;
 }
 
+.item-modal__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 20px 32px 32px;
+}
+
+.item-modal__delete-btn {
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: #ff4d00;
+  font: inherit;
+  cursor: pointer;
+}
+
 @media screen and (max-width: 560px) {
   .item-modal__content {
     max-width: calc(100% - 32px);
