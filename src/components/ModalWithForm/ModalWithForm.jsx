@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import "./ModalWithForm.css";
 
 function ModalWithForm({
@@ -29,5 +30,15 @@ function ModalWithForm({
     </div>
   );
 }
+
+ModalWithForm.propTypes = {
+  isOpen: PropTypes.bool.isRequired,
+  title: PropTypes.string.isRequired,
+  children: PropTypes.node.isRequired,
+  onClose: PropTypes.func.isRequired,
+  buttonText: PropTypes.string.isRequired,
+  name: PropTypes.string.isRequired,
+  onSubmit: PropTypes.func.isRequired,
+};
 
 export default ModalWithForm;

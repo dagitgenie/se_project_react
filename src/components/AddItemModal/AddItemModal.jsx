@@ -1,16 +1,23 @@
+import PropTypes from "prop-types";
 import ModalWithForm from "../ModalWithForm/ModalWithForm";
 import { useForm } from "../../hooks/useForm";
 
+const initialValues = {
+  name: "",
+  imageUrl: "",
+  weather: "hot",
+};
+
 function AddItemModal({ isOpen, onClose, onAddItem }) {
-  const { values, handleChange } = useForm({
-    name: "",
-    imageUrl: "",
-    weather: "hot",
-  });
+  const { values, handleChange, setValues } = useForm(initialValues);
+
+  const resetForm = () => {
+    setValues(initialValues);
+  };
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    onAddItem(values);
+    onAddItem(values, resetForm);
   };
 
   return (
@@ -31,6 +38,7 @@ function AddItemModal({ isOpen, onClose, onAddItem }) {
           value={values.name}
           onChange={handleChange}
           placeholder="Name"
+          required
         />
       </label>
 
@@ -43,6 +51,7 @@ function AddItemModal({ isOpen, onClose, onAddItem }) {
           value={values.imageUrl}
           onChange={handleChange}
           placeholder="Image URL"
+          required
         />
       </label>
 
@@ -85,5 +94,11 @@ function AddItemModal({ isOpen, onClose, onAddItem }) {
     </ModalWithForm>
   );
 }
+
+AddItemModal.propTypes = {
+  isOpen: PropTypes.bool.isRequired,
+  onClose: PropTypes.func.isRequired,
+  onAddItem: PropTypes.func.isRequired,
+};
 
 export default AddItemModal;

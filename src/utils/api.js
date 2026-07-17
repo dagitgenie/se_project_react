@@ -25,3 +25,9 @@ export function addItem({ name, imageUrl, weather }) {
     }),
   }).then(checkResponse);
 }
+
+export function deleteItem(itemId) {
+  return fetch(`${baseUrl}/items/${itemId}`, {
+    method: "DELETE",
+  }).then(checkResponse);
+}

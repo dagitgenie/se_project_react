@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import "./WeatherCard.css";
 import { useContext } from "react";
 import { CurrentTemperatureUnitContext } from "../../contexts/CurrentTemperatureUnitContext";
@@ -58,5 +59,15 @@ function WeatherCard({ weatherData }) {
     </section>
   );
 }
+WeatherCard.propTypes = {
+  weatherData: PropTypes.shape({
+    temperature: PropTypes.shape({
+      F: PropTypes.number.isRequired,
+      C: PropTypes.number.isRequired,
+    }).isRequired,
+    condition: PropTypes.string.isRequired,
+    isDay: PropTypes.bool.isRequired,
+  }).isRequired,
+};
 
 export default WeatherCard;

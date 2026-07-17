@@ -1,16 +1,17 @@
+import PropTypes from "prop-types";
 import "./ItemModal.css";
 
-function ItemModal({ isOpen, card, onClose }) {
+function ItemModal({ isOpen, card = null, onClose, onDeleteItem }) {
   if (!card) {
     return null;
   }
 
+  const handleDelete = () => {
+    onDeleteItem(card);
+  };
+
   return (
-    <div
-      className={`item-modal ${
-        isOpen ? "item-modal_opened" : ""
-      }`}
-    >
+    <div className={`item-modal ${isOpen ? "item-modal_opened" : ""}`}>
       <div className="item-modal__content">
         <button
           className="item-modal__close"
@@ -28,17 +29,33 @@ function ItemModal({ isOpen, card, onClose }) {
         />
 
         <div className="item-modal__footer">
-          <h2 className="item-modal__title">
-            {card.name}
-          </h2>
+          <h2 className="item-modal__title">{card.name}</h2>
 
-          <p className="item-modal__weather">
-            Weather: {card.weather}
-          </p>
+          <p className="item-modal__weather">Weather: {card.weather}</p>
+
+          <button
+            className="item-modal__delete-btn"
+            type="button"
+            onClick={handleDelete}
+          >
+            Delete item
+          </button>
         </div>
       </div>
     </div>
   );
 }
+
+ItemModal.propTypes = {
+  isOpen: PropTypes.bool.isRequired,
+  card: PropTypes.shape({
+    _id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+    name: PropTypes.string.isRequired,
+    imageUrl: PropTypes.string.isRequired,
+    weather: PropTypes.string.isRequired,
+  }),
+  onClose: PropTypes.func.isRequired,
+  onDeleteItem: PropTypes.func.isRequired,
+};
 
 export default ItemModal;

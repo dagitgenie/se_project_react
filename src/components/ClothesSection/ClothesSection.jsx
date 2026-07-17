@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import ItemCard from "../ItemCard/ItemCard";
 import "./ClothesSection.css";
 
@@ -24,5 +25,18 @@ function ClothesSection({ clothingItems, onCardClick, onAddClick }) {
     </section>
   );
 }
+
+ClothesSection.propTypes = {
+  clothingItems: PropTypes.arrayOf(
+    PropTypes.shape({
+      _id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+      name: PropTypes.string.isRequired,
+      imageUrl: PropTypes.string.isRequired,
+      weather: PropTypes.string.isRequired,
+    }),
+  ).isRequired,
+  onCardClick: PropTypes.func.isRequired,
+  onAddClick: PropTypes.func.isRequired,
+};
 
 export default ClothesSection;

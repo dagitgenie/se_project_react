@@ -1,4 +1,4 @@
-import { getItems, addItem } from "../../utils/api";
+import { getItems, addItem, deleteItem } from "../../utils/api";
 import { Routes, Route } from "react-router-dom";
 import Header from "../Header/Header";
 import Profile from "../Profile/Profile";
@@ -54,15 +54,30 @@ function App() {
   //     isDay: true,
   //   });
   // }, []);
-  const handleAddItemSubmit = (values) => {
+  const handleAddItemSubmit = (values, resetForm) => {
     addItem(values)
       .then((newItem) => {
         setClothingItems((currentItems) => [newItem, ...currentItems]);
 
+        resetForm();
         handleCloseModal();
       })
       .catch((err) => {
         console.error("add item error:", err);
+      });
+  };
+
+  const handleDeleteItem = (item) => {
+    deleteItem(item._id)
+      .then(() => {
+        setClothingItems((currentItems) =>
+          currentItems.filter((currentItem) => currentItem._id !== item._id),
+        );
+
+        handleCloseModal();
+      })
+      .catch((err) => {
+        console.error("delete item error:", err);
       });
   };
 
@@ -131,6 +146,7 @@ function App() {
           isOpen={activeModal === "preview"}
           card={selectedCard}
           onClose={handleCloseModal}
+          onDeleteItem={handleDeleteItem}
         />
       </div>
     </CurrentTemperatureUnitContext.Provider>

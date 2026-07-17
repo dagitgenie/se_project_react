@@ -1,8 +1,7 @@
+import PropTypes from "prop-types";
 import WeatherCard from "../WeatherCard/WeatherCard";
 import ItemCard from "../ItemCard/ItemCard";
 import "./Main.css";
-import { useContext } from "react";
-import { CurrentTemperatureUnitContext } from "../../contexts/CurrentTemperatureUnitContext";
 
 function Main({ clothingItems, onCardClick, weatherData }) {
   const filteredClothingItems = weatherData.type
@@ -25,5 +24,26 @@ function Main({ clothingItems, onCardClick, weatherData }) {
     </main>
   );
 }
+
+Main.propTypes = {
+  clothingItems: PropTypes.arrayOf(
+    PropTypes.shape({
+      _id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+      name: PropTypes.string.isRequired,
+      imageUrl: PropTypes.string.isRequired,
+      weather: PropTypes.string.isRequired,
+    }),
+  ).isRequired,
+
+  onCardClick: PropTypes.func.isRequired,
+
+  weatherData: PropTypes.shape({
+    type: PropTypes.string.isRequired,
+    temperature: PropTypes.shape({
+      F: PropTypes.number.isRequired,
+      C: PropTypes.number.isRequired,
+    }).isRequired,
+  }).isRequired,
+};
 
 export default Main;

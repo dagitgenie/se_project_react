@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import avatar from "../../assets/Images/image.png";
 import { Link } from "react-router-dom";
 import logo from "../../assets/Images/headerlogo.png";
@@ -16,6 +17,7 @@ function Header({ onAddClick, weatherData }) {
         <Link to="/" className="header__logo-link">
           <img className="header__logo" src={logo} alt="WTWR logo" />
         </Link>
+
         <time className="header__date-and-location">
           {currentDate}, {weatherData.city}
         </time>
@@ -45,5 +47,12 @@ function Header({ onAddClick, weatherData }) {
     </header>
   );
 }
+
+Header.propTypes = {
+  onAddClick: PropTypes.func.isRequired,
+  weatherData: PropTypes.shape({
+    city: PropTypes.string.isRequired,
+  }).isRequired,
+};
 
 export default Header;
