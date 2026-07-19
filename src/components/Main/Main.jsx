@@ -1,9 +1,17 @@
 import PropTypes from "prop-types";
+import { useContext } from "react";
+
 import WeatherCard from "../WeatherCard/WeatherCard";
 import ItemCard from "../ItemCard/ItemCard";
+import { CurrentTemperatureUnitContext } from "../../contexts/CurrentTemperatureUnitContext";
+
 import "./Main.css";
 
 function Main({ clothingItems, onCardClick, weatherData }) {
+  const { currentTemperatureUnit } = useContext(CurrentTemperatureUnitContext);
+
+  const currentTemperature = weatherData.temperature[currentTemperatureUnit];
+
   const filteredClothingItems = weatherData.type
     ? clothingItems.filter((item) => item.weather === weatherData.type)
     : clothingItems;
@@ -13,7 +21,8 @@ function Main({ clothingItems, onCardClick, weatherData }) {
       <WeatherCard weatherData={weatherData} />
 
       <p className="main__text">
-        Today is {weatherData.temperature.F}°F / You may want to wear:
+        Today is {currentTemperature}°{currentTemperatureUnit} / You may want to
+        wear:
       </p>
 
       <ul className="main__cards">

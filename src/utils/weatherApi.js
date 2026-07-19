@@ -1,13 +1,16 @@
+import { checkResponse } from "./api";
 import { coordinates, APIkey } from "./constants";
 
 export function getWeatherCondition(temperature) {
   if (temperature >= 86) {
     return "hot";
-  } else if (temperature >= 66) {
-    return "warm";
-  } else {
-    return "cold";
   }
+
+  if (temperature >= 66) {
+    return "warm";
+  }
+
+  return "cold";
 }
 
 function parseWeatherData(data) {
@@ -30,11 +33,7 @@ function parseWeatherData(data) {
 }
 
 export function getWeatherData() {
-  return fetch(
-    `https://api.openweathermap.org/data/2.5/weather?lat=${coordinates.latitude}&lon=${coordinates.longitude}&units=imperial&appid=${APIkey}`,
-  )
-    .then((res) => {
-      return res.ok ? res.json() : Promise.reject(`Error: ${res.status}`);
-    })
-    .then((data) => parseWeatherData(data));
+  const url = `https://api.openweathermap.org/data/2.5/weather?lat=${coordinates.latitude}&lon=${coordinates.longitude}&units=imperial&appid=${APIkey}`;
+
+  return fetch(url).then(checkResponse).then(parseWeatherData);
 }
