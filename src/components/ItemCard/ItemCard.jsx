@@ -1,13 +1,35 @@
+import { useContext } from "react";
 import PropTypes from "prop-types";
+import { CurrentUserContext } from "../../contexts/CurrentUserContext";
 import "./ItemCard.css";
 
-function ItemCard({ item, onCardClick }) {
+function ItemCard({ item, onCardClick, onCardLike }) {
+  const currentUser = useContext(CurrentUserContext);
+  const isLiked = currentUser
+    ? (item.likes || []).some((id) => id === currentUser._id)
+    : false;
+
+  const handleLikeClick = (event) => {
+    event.stopPropagation();
+    onCardLike(item);
+  };
+
   return (
-    <li
-      className="card"
-      onClick={() => onCardClick(item)}
-    >
+    <li className="card" onClick={() => onCardClick(item)}>
       <p className="card__name">{item.name}</p>
+
+      {currentUser && (
+        <button
+          className={`card__like-button ${
+            isLiked ? "card__like-button_active" : ""
+          }`}
+          type="button"
+          onClick={handleLikeClick}
+          aria-label={isLiked ? "Unlike item" : "Like item"}
+        >
+          {isLiked ? "♥" : "♡"}
+        </button>
+      )}
 
       <img
         className="card__image"
@@ -27,8 +49,10 @@ ItemCard.propTypes = {
     name: PropTypes.string.isRequired,
     imageUrl: PropTypes.string.isRequired,
     weather: PropTypes.string.isRequired,
+    likes: PropTypes.arrayOf(PropTypes.string),
   }).isRequired,
   onCardClick: PropTypes.func.isRequired,
+  onCardLike: PropTypes.func.isRequired,
 };
 
 export default ItemCard;

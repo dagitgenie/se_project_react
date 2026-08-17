@@ -10,9 +10,17 @@ import ItemModal from "../ItemModal/ItemModal";
 import DeleteConfirmationModal from "../DeleteConfirmationModal/DeleteConfirmationModal";
 import RegisterModal from "../RegisterModal/RegisterModal";
 import LoginModal from "../LoginModal/LoginModal";
+import EditProfileModal from "../EditProfileModal/EditProfileModal";
 import ProtectedRoute from "../ProtectedRoute/ProtectedRoute";
 
-import { getItems, addItem, deleteItem } from "../../utils/api";
+import {
+  getItems,
+  addItem,
+  deleteItem,
+  addCardLike,
+  removeCardLike,
+  updateProfile,
+} from "../../utils/api";
 import { register, authorize, checkToken } from "../../utils/auth";
 import { getWeatherData } from "../../utils/weatherApi";
 import { CurrentUserContext } from "../../contexts/CurrentUserContext";
@@ -54,6 +62,10 @@ function App() {
   const handleLoginClick = () => {
     setAuthError("");
     setActiveModal("login");
+  };
+
+  const handleEditProfileClick = () => {
+    setActiveModal("edit-profile");
   };
 
   const handleCardClick = (card) => {
@@ -154,6 +166,46 @@ function App() {
       });
   };
 
+  const handleCardLike = (item) => {
+    const token = localStorage.getItem("jwt");
+
+    if (!token || !currentUser) {
+      return;
+    }
+
+    const isLiked = (item.likes || []).some((id) => id === currentUser._id);
+    const likeRequest = isLiked ? removeCardLike : addCardLike;
+
+    likeRequest(item._id, token)
+      .then((updatedItem) => {
+        setClothingItems((currentItems) =>
+          currentItems.map((currentItem) =>
+            currentItem._id === updatedItem._id ? updatedItem : currentItem,
+          ),
+        );
+      })
+      .catch((err) => {
+        console.error("like item error:", err);
+      });
+  };
+
+  const handleUpdateProfile = (values) => {
+    const token = localStorage.getItem("jwt");
+
+    if (!token) {
+      return;
+    }
+
+    updateProfile(values, token)
+      .then((updatedUser) => {
+        setCurrentUser(updatedUser);
+        handleCloseModal();
+      })
+      .catch((err) => {
+        console.error("update profile error:", err);
+      });
+  };
+
   const handleToggleSwitchChange = () => {
     setCurrentTemperatureUnit((currentUnit) =>
       currentUnit === "F" ? "C" : "F",
@@ -228,6 +280,7 @@ function App() {
                 <Main
                   clothingItems={clothingItems}
                   onCardClick={handleCardClick}
+                  onCardLike={handleCardLike}
                   weatherData={weatherData}
                 />
               }
@@ -240,7 +293,9 @@ function App() {
                   <Profile
                     clothingItems={clothingItems}
                     onCardClick={handleCardClick}
+                    onCardLike={handleCardLike}
                     onAddClick={handleAddClick}
+                    onEditProfile={handleEditProfileClick}
                     onSignOut={handleSignOut}
                   />
                 </ProtectedRoute>
@@ -272,6 +327,12 @@ function App() {
             isOpen={activeModal === "add-garment"}
             onClose={handleCloseModal}
             onAddItem={handleAddItemSubmit}
+          />
+
+          <EditProfileModal
+            isOpen={activeModal === "edit-profile"}
+            onClose={handleCloseModal}
+            onUpdateProfile={handleUpdateProfile}
           />
 
           <ItemModal

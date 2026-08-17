@@ -7,7 +7,7 @@ import { CurrentTemperatureUnitContext } from "../../contexts/CurrentTemperature
 
 import "./Main.css";
 
-function Main({ clothingItems, onCardClick, weatherData }) {
+function Main({ clothingItems, onCardClick, onCardLike, weatherData }) {
   const { currentTemperatureUnit } = useContext(CurrentTemperatureUnitContext);
 
   const currentTemperature = weatherData.temperature[currentTemperatureUnit];
@@ -27,7 +27,12 @@ function Main({ clothingItems, onCardClick, weatherData }) {
 
       <ul className="main__cards">
         {filteredClothingItems.map((item) => (
-          <ItemCard key={item._id} item={item} onCardClick={onCardClick} />
+          <ItemCard
+            key={item._id}
+            item={item}
+            onCardClick={onCardClick}
+            onCardLike={onCardLike}
+          />
         ))}
       </ul>
     </main>
@@ -41,10 +46,12 @@ Main.propTypes = {
       name: PropTypes.string.isRequired,
       imageUrl: PropTypes.string.isRequired,
       weather: PropTypes.string.isRequired,
+      likes: PropTypes.arrayOf(PropTypes.string),
     }),
   ).isRequired,
 
   onCardClick: PropTypes.func.isRequired,
+  onCardLike: PropTypes.func.isRequired,
 
   weatherData: PropTypes.shape({
     type: PropTypes.string.isRequired,

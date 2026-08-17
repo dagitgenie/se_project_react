@@ -33,3 +33,25 @@
   object-fit: cover;
   object-position: center;
 }
+
+.card__like-button {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 1;
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: #0000004d;
+  font-size: 24px;
+  line-height: 24px;
+  cursor: pointer;
+}
+
+.card__like-button_active {
+  color: #000;
+}
+
+.card__like-button:hover {
+  opacity: 0.6;
+}

@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 import { CurrentUserContext } from "../../contexts/CurrentUserContext";
 import "./SideBar.css";
 
-function SideBar({ onSignOut }) {
+function SideBar({ onEditProfile, onSignOut }) {
   const currentUser = useContext(CurrentUserContext);
 
   if (!currentUser) {
@@ -28,14 +28,25 @@ function SideBar({ onSignOut }) {
         <p className="sidebar__username">{currentUser.name}</p>
       </div>
 
-      <button className="sidebar__sign-out" type="button" onClick={onSignOut}>
-        Sign out
-      </button>
+      <div className="sidebar__buttons">
+        <button
+          className="sidebar__button"
+          type="button"
+          onClick={onEditProfile}
+        >
+          Edit profile
+        </button>
+
+        <button className="sidebar__button" type="button" onClick={onSignOut}>
+          Sign out
+        </button>
+      </div>
     </aside>
   );
 }
 
 SideBar.propTypes = {
+  onEditProfile: PropTypes.func.isRequired,
   onSignOut: PropTypes.func.isRequired,
 };
 

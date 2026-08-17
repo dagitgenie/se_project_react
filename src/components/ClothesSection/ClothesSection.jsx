@@ -4,7 +4,12 @@ import ItemCard from "../ItemCard/ItemCard";
 import { CurrentUserContext } from "../../contexts/CurrentUserContext";
 import "./ClothesSection.css";
 
-function ClothesSection({ clothingItems, onCardClick, onAddClick }) {
+function ClothesSection({
+  clothingItems,
+  onCardClick,
+  onCardLike,
+  onAddClick,
+}) {
   const currentUser = useContext(CurrentUserContext);
   const currentUserItems = clothingItems.filter(
     (item) => item.owner === currentUser._id,
@@ -26,7 +31,12 @@ function ClothesSection({ clothingItems, onCardClick, onAddClick }) {
 
       <ul className="clothes-section__items">
         {currentUserItems.map((item) => (
-          <ItemCard key={item._id} item={item} onCardClick={onCardClick} />
+          <ItemCard
+            key={item._id}
+            item={item}
+            onCardClick={onCardClick}
+            onCardLike={onCardLike}
+          />
         ))}
       </ul>
     </section>
@@ -41,9 +51,11 @@ ClothesSection.propTypes = {
       imageUrl: PropTypes.string.isRequired,
       weather: PropTypes.string.isRequired,
       owner: PropTypes.string.isRequired,
+      likes: PropTypes.arrayOf(PropTypes.string),
     }),
   ).isRequired,
   onCardClick: PropTypes.func.isRequired,
+  onCardLike: PropTypes.func.isRequired,
   onAddClick: PropTypes.func.isRequired,
 };
 

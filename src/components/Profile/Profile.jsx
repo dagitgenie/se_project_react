@@ -3,14 +3,22 @@ import SideBar from "../SideBar/SideBar";
 import ClothesSection from "../ClothesSection/ClothesSection";
 import "./Profile.css";
 
-function Profile({ clothingItems, onCardClick, onAddClick, onSignOut }) {
+function Profile({
+  clothingItems,
+  onCardClick,
+  onCardLike,
+  onAddClick,
+  onEditProfile,
+  onSignOut,
+}) {
   return (
     <main className="profile">
-      <SideBar onSignOut={onSignOut} />
+      <SideBar onEditProfile={onEditProfile} onSignOut={onSignOut} />
 
       <ClothesSection
         clothingItems={clothingItems}
         onCardClick={onCardClick}
+        onCardLike={onCardLike}
         onAddClick={onAddClick}
       />
     </main>
@@ -24,10 +32,13 @@ Profile.propTypes = {
       name: PropTypes.string.isRequired,
       imageUrl: PropTypes.string.isRequired,
       weather: PropTypes.string.isRequired,
+      likes: PropTypes.arrayOf(PropTypes.string),
     }),
   ).isRequired,
   onCardClick: PropTypes.func.isRequired,
+  onCardLike: PropTypes.func.isRequired,
   onAddClick: PropTypes.func.isRequired,
+  onEditProfile: PropTypes.func.isRequired,
   onSignOut: PropTypes.func.isRequired,
 };
 
