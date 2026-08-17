@@ -14,8 +14,12 @@ function RegisterModal({
   onClose,
   onRegister,
   onLoginClick,
+  error,
 }) {
   const { values, handleChange, setValues } = useForm(initialValues);
+  const isValid = Boolean(
+    values.email && values.password && values.name && values.avatar,
+  );
 
   const resetForm = () => {
     setValues(initialValues);
@@ -36,6 +40,8 @@ function RegisterModal({
       onClose={onClose}
       onSubmit={handleSubmit}
       onAlternateButtonClick={onLoginClick}
+      isValid={isValid}
+      error={error}
     >
       <label className="modal__label">
         Email*
@@ -100,6 +106,7 @@ RegisterModal.propTypes = {
   onClose: PropTypes.func.isRequired,
   onRegister: PropTypes.func.isRequired,
   onLoginClick: PropTypes.func.isRequired,
+  error: PropTypes.string.isRequired,
 };
 
 export default RegisterModal;

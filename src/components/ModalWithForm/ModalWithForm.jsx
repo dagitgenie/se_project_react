@@ -11,6 +11,8 @@ function ModalWithForm({
   name,
   onSubmit,
   onAlternateButtonClick,
+  isValid = true,
+  error = "",
 }) {
   return (
     <div className={`modal modal_type_${name} ${isOpen ? "modal_opened" : ""}`}>
@@ -24,8 +26,14 @@ function ModalWithForm({
         <form className="modal__form" name={name} onSubmit={onSubmit}>
           {children}
 
+          {error && <p className="modal__error">{error}</p>}
+
           <div className="modal__button-row">
-            <button className="modal__submit-btn" type="submit">
+            <button
+              className="modal__submit-btn"
+              type="submit"
+              disabled={!isValid}
+            >
               {buttonText}
             </button>
 
@@ -55,6 +63,8 @@ ModalWithForm.propTypes = {
   name: PropTypes.string.isRequired,
   onSubmit: PropTypes.func.isRequired,
   onAlternateButtonClick: PropTypes.func,
+  isValid: PropTypes.bool,
+  error: PropTypes.string,
 };
 
 export default ModalWithForm;

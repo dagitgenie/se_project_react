@@ -29,6 +29,7 @@ function App() {
   const [currentUser, setCurrentUser] = useState(null);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isAuthChecked, setIsAuthChecked] = useState(false);
+  const [authError, setAuthError] = useState("");
   const [weatherData, setWeatherData] = useState({
     city: "",
     temperature: {
@@ -46,10 +47,12 @@ function App() {
   };
 
   const handleRegisterClick = () => {
+    setAuthError("");
     setActiveModal("register");
   };
 
   const handleLoginClick = () => {
+    setAuthError("");
     setActiveModal("login");
   };
 
@@ -62,6 +65,7 @@ function App() {
     setActiveModal("");
     setSelectedCard(null);
     setItemToDelete(null);
+    setAuthError("");
   };
 
   const handleOpenConfirmationModal = (item) => {
@@ -88,6 +92,7 @@ function App() {
       })
       .catch((err) => {
         console.error("login error:", err);
+        setAuthError("Email or password incorrect.");
       });
   };
 
@@ -100,6 +105,7 @@ function App() {
       })
       .catch((err) => {
         console.error("registration error:", err);
+        setAuthError("Unable to register. Please check your information.");
       });
   };
 
@@ -251,6 +257,7 @@ function App() {
             onClose={handleCloseModal}
             onRegister={handleRegistration}
             onLoginClick={handleLoginClick}
+            error={authError}
           />
 
           <LoginModal
@@ -258,6 +265,7 @@ function App() {
             onClose={handleCloseModal}
             onLogin={handleLogin}
             onRegisterClick={handleRegisterClick}
+            error={authError}
           />
 
           <AddItemModal

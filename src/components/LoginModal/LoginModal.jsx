@@ -7,8 +7,15 @@ const initialValues = {
   password: "",
 };
 
-function LoginModal({ isOpen, onClose, onLogin, onRegisterClick }) {
+function LoginModal({
+  isOpen,
+  onClose,
+  onLogin,
+  onRegisterClick,
+  error,
+}) {
   const { values, handleChange, setValues } = useForm(initialValues);
+  const isValid = Boolean(values.email && values.password);
 
   const resetForm = () => {
     setValues(initialValues);
@@ -29,6 +36,8 @@ function LoginModal({ isOpen, onClose, onLogin, onRegisterClick }) {
       onClose={onClose}
       onSubmit={handleSubmit}
       onAlternateButtonClick={onRegisterClick}
+      isValid={isValid}
+      error={error}
     >
       <label className="modal__label">
         Email*
@@ -65,6 +74,7 @@ LoginModal.propTypes = {
   onClose: PropTypes.func.isRequired,
   onLogin: PropTypes.func.isRequired,
   onRegisterClick: PropTypes.func.isRequired,
+  error: PropTypes.string.isRequired,
 };
 
 export default LoginModal;
