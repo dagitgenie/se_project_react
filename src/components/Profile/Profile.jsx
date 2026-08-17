@@ -3,10 +3,10 @@ import SideBar from "../SideBar/SideBar";
 import ClothesSection from "../ClothesSection/ClothesSection";
 import "./Profile.css";
 
-function Profile({ clothingItems, onCardClick, onAddClick }) {
+function Profile({ clothingItems, onCardClick, onAddClick, onSignOut }) {
   return (
     <main className="profile">
-      <SideBar />
+      <SideBar onSignOut={onSignOut} />
 
       <ClothesSection
         clothingItems={clothingItems}
@@ -28,6 +28,7 @@ Profile.propTypes = {
   ).isRequired,
   onCardClick: PropTypes.func.isRequired,
   onAddClick: PropTypes.func.isRequired,
+  onSignOut: PropTypes.func.isRequired,
 };
 
 export default Profile;

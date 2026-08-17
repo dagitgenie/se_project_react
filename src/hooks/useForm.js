@@ -6,10 +6,10 @@ export function useForm(defaultValues) {
   const handleChange = (event) => {
     const { name, value } = event.target;
 
-    setValues({
-      ...values,
+    setValues((currentValues) => ({
+      ...currentValues,
       [name]: value,
-    });
+    }));
   };
 
   return {

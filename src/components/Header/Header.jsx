@@ -1,11 +1,19 @@
+import { useContext } from "react";
 import PropTypes from "prop-types";
-import avatar from "../../assets/Images/image.png";
 import { Link } from "react-router-dom";
 import logo from "../../assets/Images/headerlogo.png";
 import ToggleSwitch from "../ToggleSwitch/ToggleSwitch";
+import { CurrentUserContext } from "../../contexts/CurrentUserContext";
 import "./Header.css";
 
-function Header({ onAddClick, weatherData }) {
+function Header({
+  onAddClick,
+  onRegisterClick,
+  onLoginClick,
+  weatherData,
+  isLoggedIn,
+}) {
+  const currentUser = useContext(CurrentUserContext);
   const currentDate = new Date().toLocaleString("default", {
     month: "long",
     day: "numeric",
@@ -26,19 +34,51 @@ function Header({ onAddClick, weatherData }) {
       <div className="header__right">
         <ToggleSwitch />
 
-        <button
-          className="header__add-clothes-btn"
-          type="button"
-          onClick={onAddClick}
-        >
-          + Add Clothes
-        </button>
+        {isLoggedIn && currentUser ? (
+          <>
+            <button
+              className="header__add-clothes-btn"
+              type="button"
+              onClick={onAddClick}
+            >
+              + Add Clothes
+            </button>
 
-        <Link to="/profile" className="header__profile-link">
-          <p className="header__username">Ernest Ogletree</p>
+            <Link to="/profile" className="header__profile-link">
+              <p className="header__username">{currentUser.name}</p>
 
-          <img className="header__avatar" src={avatar} alt="User avatar" />
-        </Link>
+              {currentUser.avatar ? (
+                <img
+                  className="header__avatar"
+                  src={currentUser.avatar}
+                  alt={`${currentUser.name}'s avatar`}
+                />
+              ) : (
+                <span className="header__avatar-placeholder">
+                  {currentUser.name[0]}
+                </span>
+              )}
+            </Link>
+          </>
+        ) : (
+          <div className="header__auth-buttons">
+            <button
+              className="header__auth-btn"
+              type="button"
+              onClick={onRegisterClick}
+            >
+              Sign Up
+            </button>
+
+            <button
+              className="header__auth-btn"
+              type="button"
+              onClick={onLoginClick}
+            >
+              Log In
+            </button>
+          </div>
+        )}
       </div>
 
       <button className="header__menu-btn" type="button">
@@ -50,6 +90,9 @@ function Header({ onAddClick, weatherData }) {
 
 Header.propTypes = {
   onAddClick: PropTypes.func.isRequired,
+  onRegisterClick: PropTypes.func.isRequired,
+  onLoginClick: PropTypes.func.isRequired,
+  isLoggedIn: PropTypes.bool.isRequired,
   weatherData: PropTypes.shape({
     city: PropTypes.string.isRequired,
   }).isRequired,

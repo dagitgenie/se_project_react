@@ -12,11 +12,12 @@ export function getItems() {
   return fetch(`${baseUrl}/items`).then(checkResponse);
 }
 
-export function addItem({ name, imageUrl, weather }) {
+export function addItem({ name, imageUrl, weather }, token) {
   return fetch(`${baseUrl}/items`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      authorization: `Bearer ${token}`,
     },
     body: JSON.stringify({
       name,
@@ -26,8 +27,11 @@ export function addItem({ name, imageUrl, weather }) {
   }).then(checkResponse);
 }
 
-export function deleteItem(itemId) {
+export function deleteItem(itemId, token) {
   return fetch(`${baseUrl}/items/${itemId}`, {
     method: "DELETE",
+    headers: {
+      authorization: `Bearer ${token}`,
+    },
   }).then(checkResponse);
 }

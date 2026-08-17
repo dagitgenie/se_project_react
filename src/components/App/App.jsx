@@ -1,5 +1,5 @@
-import { Routes, Route } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
 
 import Header from "../Header/Header";
 import Profile from "../Profile/Profile";
@@ -8,27 +8,27 @@ import Footer from "../Footer/Footer";
 import AddItemModal from "../AddItemModal/AddItemModal";
 import ItemModal from "../ItemModal/ItemModal";
 import DeleteConfirmationModal from "../DeleteConfirmationModal/DeleteConfirmationModal";
+import RegisterModal from "../RegisterModal/RegisterModal";
+import LoginModal from "../LoginModal/LoginModal";
+import ProtectedRoute from "../ProtectedRoute/ProtectedRoute";
 
-import {
-  getItems,
-  addItem,
-  deleteItem,
-} from "../../utils/api";
-
+import { getItems, addItem, deleteItem } from "../../utils/api";
+import { register, authorize, checkToken } from "../../utils/auth";
 import { getWeatherData } from "../../utils/weatherApi";
-
-import {
-  CurrentTemperatureUnitContext,
-} from "../../contexts/CurrentTemperatureUnitContext";
+import { CurrentUserContext } from "../../contexts/CurrentUserContext";
+import { CurrentTemperatureUnitContext } from "../../contexts/CurrentTemperatureUnitContext";
 
 import "./App.css";
 
 function App() {
+  const navigate = useNavigate();
   const [clothingItems, setClothingItems] = useState([]);
   const [activeModal, setActiveModal] = useState("");
   const [selectedCard, setSelectedCard] = useState(null);
   const [itemToDelete, setItemToDelete] = useState(null);
-
+  const [currentUser, setCurrentUser] = useState(null);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isAuthChecked, setIsAuthChecked] = useState(false);
   const [weatherData, setWeatherData] = useState({
     city: "",
     temperature: {
@@ -39,14 +39,18 @@ function App() {
     condition: "clear",
     isDay: true,
   });
-
-  const [
-    currentTemperatureUnit,
-    setCurrentTemperatureUnit,
-  ] = useState("F");
+  const [currentTemperatureUnit, setCurrentTemperatureUnit] = useState("F");
 
   const handleAddClick = () => {
     setActiveModal("add-garment");
+  };
+
+  const handleRegisterClick = () => {
+    setActiveModal("register");
+  };
+
+  const handleLoginClick = () => {
+    setActiveModal("login");
   };
 
   const handleCardClick = (card) => {
@@ -65,14 +69,58 @@ function App() {
     setActiveModal("delete-confirmation");
   };
 
-  const handleAddItemSubmit = (values, resetForm) => {
-    addItem(values)
-      .then((newItem) => {
-        setClothingItems((currentItems) => [
-          newItem,
-          ...currentItems,
-        ]);
+  const signIn = ({ email, password }) =>
+    authorize({ email, password })
+      .then(({ token }) => {
+        localStorage.setItem("jwt", token);
+        return checkToken(token);
+      })
+      .then((user) => {
+        setCurrentUser(user);
+        setIsLoggedIn(true);
+      });
 
+  const handleLogin = (values, resetForm) => {
+    signIn(values)
+      .then(() => {
+        resetForm();
+        handleCloseModal();
+      })
+      .catch((err) => {
+        console.error("login error:", err);
+      });
+  };
+
+  const handleRegistration = (values, resetForm) => {
+    register(values)
+      .then(() => signIn(values))
+      .then(() => {
+        resetForm();
+        handleCloseModal();
+      })
+      .catch((err) => {
+        console.error("registration error:", err);
+      });
+  };
+
+  const handleSignOut = () => {
+    localStorage.removeItem("jwt");
+    setCurrentUser(null);
+    setIsLoggedIn(false);
+    handleCloseModal();
+    navigate("/");
+  };
+
+  const handleAddItemSubmit = (values, resetForm) => {
+    const token = localStorage.getItem("jwt");
+
+    if (!token) {
+      return;
+    }
+
+    addItem(values, token)
+      .then((newItem) => {
+        setClothingItems((currentItems) => [newItem, ...currentItems]);
         resetForm();
         handleCloseModal();
       })
@@ -82,18 +130,17 @@ function App() {
   };
 
   const handleDeleteItem = () => {
-    if (!itemToDelete) {
+    const token = localStorage.getItem("jwt");
+
+    if (!itemToDelete || !token) {
       return;
     }
 
-    deleteItem(itemToDelete._id)
+    deleteItem(itemToDelete._id, token)
       .then(() => {
         setClothingItems((currentItems) =>
-          currentItems.filter(
-            (item) => item._id !== itemToDelete._id,
-          ),
+          currentItems.filter((item) => item._id !== itemToDelete._id),
         );
-
         handleCloseModal();
       })
       .catch((err) => {
@@ -125,65 +172,115 @@ function App() {
       });
   }, []);
 
+  useEffect(() => {
+    const token = localStorage.getItem("jwt");
+
+    if (!token) {
+      setIsAuthChecked(true);
+      return;
+    }
+
+    checkToken(token)
+      .then((user) => {
+        setCurrentUser(user);
+        setIsLoggedIn(true);
+      })
+      .catch((err) => {
+        console.error("token check error:", err);
+        localStorage.removeItem("jwt");
+      })
+      .finally(() => {
+        setIsAuthChecked(true);
+      });
+  }, []);
+
+  if (!isAuthChecked) {
+    return null;
+  }
+
   return (
-    <CurrentTemperatureUnitContext.Provider
-      value={{
-        currentTemperatureUnit,
-        handleToggleSwitchChange,
-      }}
-    >
-      <div className="page">
-        <Header
-          onAddClick={handleAddClick}
-          weatherData={weatherData}
-        />
-
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <Main
-                clothingItems={clothingItems}
-                onCardClick={handleCardClick}
-                weatherData={weatherData}
-              />
-            }
+    <CurrentUserContext.Provider value={currentUser}>
+      <CurrentTemperatureUnitContext.Provider
+        value={{
+          currentTemperatureUnit,
+          handleToggleSwitchChange,
+        }}
+      >
+        <div className="page">
+          <Header
+            onAddClick={handleAddClick}
+            onRegisterClick={handleRegisterClick}
+            onLoginClick={handleLoginClick}
+            weatherData={weatherData}
+            isLoggedIn={isLoggedIn}
           />
 
-          <Route
-            path="/profile"
-            element={
-              <Profile
-                clothingItems={clothingItems}
-                onCardClick={handleCardClick}
-                onAddClick={handleAddClick}
-              />
-            }
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <Main
+                  clothingItems={clothingItems}
+                  onCardClick={handleCardClick}
+                  weatherData={weatherData}
+                />
+              }
+            />
+
+            <Route
+              path="/profile"
+              element={
+                <ProtectedRoute isLoggedIn={isLoggedIn}>
+                  <Profile
+                    clothingItems={clothingItems}
+                    onCardClick={handleCardClick}
+                    onAddClick={handleAddClick}
+                    onSignOut={handleSignOut}
+                  />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+
+          <Footer />
+
+          <RegisterModal
+            isOpen={activeModal === "register"}
+            onClose={handleCloseModal}
+            onRegister={handleRegistration}
+            onLoginClick={handleLoginClick}
           />
-        </Routes>
 
-        <Footer />
+          <LoginModal
+            isOpen={activeModal === "login"}
+            onClose={handleCloseModal}
+            onLogin={handleLogin}
+            onRegisterClick={handleRegisterClick}
+          />
 
-        <AddItemModal
-          isOpen={activeModal === "add-garment"}
-          onClose={handleCloseModal}
-          onAddItem={handleAddItemSubmit}
-        />
+          <AddItemModal
+            isOpen={activeModal === "add-garment"}
+            onClose={handleCloseModal}
+            onAddItem={handleAddItemSubmit}
+          />
 
-        <ItemModal
-          isOpen={activeModal === "preview"}
-          card={selectedCard}
-          onClose={handleCloseModal}
-          onDeleteItem={handleOpenConfirmationModal}
-        />
+          <ItemModal
+            isOpen={activeModal === "preview"}
+            card={selectedCard}
+            onClose={handleCloseModal}
+            onDeleteItem={handleOpenConfirmationModal}
+          />
 
-        <DeleteConfirmationModal
-          isOpen={activeModal === "delete-confirmation"}
-          onConfirm={handleDeleteItem}
-          onClose={handleCloseModal}
-        />
-      </div>
-    </CurrentTemperatureUnitContext.Provider>
+          <DeleteConfirmationModal
+            isOpen={activeModal === "delete-confirmation"}
+            onConfirm={handleDeleteItem}
+            onClose={handleCloseModal}
+          />
+        </div>
+      </CurrentTemperatureUnitContext.Provider>
+    </CurrentUserContext.Provider>
   );
 }
 

@@ -7,8 +7,10 @@ function ModalWithForm({
   children,
   onClose,
   buttonText,
+  alternateButtonText,
   name,
   onSubmit,
+  onAlternateButtonClick,
 }) {
   return (
     <div className={`modal modal_type_${name} ${isOpen ? "modal_opened" : ""}`}>
@@ -22,9 +24,21 @@ function ModalWithForm({
         <form className="modal__form" name={name} onSubmit={onSubmit}>
           {children}
 
-          <button className="modal__submit-btn" type="submit">
-            {buttonText}
-          </button>
+          <div className="modal__button-row">
+            <button className="modal__submit-btn" type="submit">
+              {buttonText}
+            </button>
+
+            {alternateButtonText && (
+              <button
+                className="modal__alternate-btn"
+                type="button"
+                onClick={onAlternateButtonClick}
+              >
+                {alternateButtonText}
+              </button>
+            )}
+          </div>
         </form>
       </div>
     </div>
@@ -37,8 +51,10 @@ ModalWithForm.propTypes = {
   children: PropTypes.node.isRequired,
   onClose: PropTypes.func.isRequired,
   buttonText: PropTypes.string.isRequired,
+  alternateButtonText: PropTypes.string,
   name: PropTypes.string.isRequired,
   onSubmit: PropTypes.func.isRequired,
+  onAlternateButtonClick: PropTypes.func,
 };
 
 export default ModalWithForm;
