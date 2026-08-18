@@ -1,4 +1,4 @@
-const baseUrl = "http://localhost:3001";
+const baseUrl = "https://api.allweatherwear.twilightparadox.com";
 
 export function checkResponse(res) {
   if (res.ok) {

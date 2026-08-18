@@ -1,6 +1,6 @@
 import { checkResponse } from "./api";
 
-const baseUrl = "http://localhost:3001";
+const baseUrl = "https://api.allweatherwear.twilightparadox.com";
 
 export function register({ name, avatar, email, password }) {
   return fetch(`${baseUrl}/signup`, {

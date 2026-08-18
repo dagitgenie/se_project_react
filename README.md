@@ -4,7 +4,7 @@
 
 WTWR helps users choose clothing based on the current weather. Users can look through clothing items on the main page, create an account, sign in, and manage the clothes they added.
 
-Live project: https://dagitgenie.github.io/se_project_react/
+Live project: Live project: https://allweatherwear.twilightparadox.com
 
 Back-end project: https://github.com/dagitgenie/se_project_express
 
