@@ -30,4 +30,4 @@ The [documented deployment](https://allweatherwear.twilightparadox.com) is not v
 
 The image below shows an earlier GitHub Pages UI. It predates the current main branch and does not verify the full-stack deployment.
 
-![Earlier WTWR UI with weather banner and clothing cards](wtwr-early-ui.png)
+![Earlier WTWR UI with weather banner and clothing cards](wtwr-preview-clean.png)
