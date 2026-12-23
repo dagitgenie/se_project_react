@@ -25,3 +25,9 @@ Open the local URL printed by Vite. The current frontend code points to the depl
 [WTWR Backend](https://github.com/dagitgenie/se_project_express) contains the Express and MongoDB API.
 
 The [documented deployment](https://allweatherwear.twilightparadox.com) timed out when checked on December 23, 2026; its availability is not verified.
+
+## Earlier UI screenshot
+
+The image below shows an earlier GitHub Pages UI (the gh-pages branch was last updated June 23, 2026). It predates the current main branch and does not verify the full-stack deployment.
+
+![Earlier WTWR UI with weather banner and clothing cards](wtwr-early-ui.png)
