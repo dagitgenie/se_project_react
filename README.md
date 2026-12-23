@@ -1,50 +1,27 @@
-# WTWR (What to Wear?)
+# WTWR Frontend
 
-## About the Project
+WTWR (What to Wear?) is a React frontend for browsing clothing items and suggesting what to wear based on the current weather. Visitors can browse items; signed-in users can manage their profile and clothing items.
 
-WTWR helps users choose clothing based on the current weather. Users can look through clothing items on the main page, create an account, sign in, and manage the clothes they added.
+## Features
 
-Live project: Live project: https://allweatherwear.twilightparadox.com
+The interface displays weather and matching items, supports registration and sign-in, and lets signed-in users add and delete their own items. It uses React Router for the profile route and React Context for user and temperature state.
 
-Back-end project: https://github.com/dagitgenie/se_project_express
+## Stack
 
-## Functionality
+React, React Router, JavaScript, CSS and Vite. The frontend uses fetch to communicate with the API.
 
-The application can:
+## Run locally
 
-- Load the current weather and suggest matching clothes
-- Show clothing items to all visitors
-- Register new users and sign users in
-- Keep users signed in with a saved token
-- Protect the profile page from signed-out visitors
-- Show the signed-in user's name and avatar
-- Let signed-in users add clothing items
-- Show only the current user's items on their profile
-- Allow users to delete only the items they created
-- Sign users out and remove their saved token
+Install Node.js and npm, clone this repository, and from the repository directory run:
 
-## Technologies Used
+`npm install`
 
-- React
-- React Router
-- JavaScript
-- CSS
-- Vite
-- Fetch requests to connect the front end and back end
-- React Context for current-user and temperature information
+`npm run dev`
 
-## Running the Project
+Open the local URL printed by Vite. The current frontend code points to the deployed API rather than automatically connecting to a local backend. Weather and account features depend on their respective services being available.
 
-Install the project packages:
+## Related project and deployment
 
-```bash
-npm install
-```
+[WTWR Backend](https://github.com/dagitgenie/se_project_express) contains the Express and MongoDB API.
 
-Start the development server:
-
-```bash
-npm run dev
-```
-
-The WTWR back-end server also needs to be running on port `3001`.
+The [documented deployment](https://allweatherwear.twilightparadox.com) timed out when checked on December 23, 2026; its availability is not verified.
